@@ -1,0 +1,205 @@
+@font-face {
+  font-family: Geist;
+  src: url("/fonts/geist.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --surface: #fffdf8;
+  --text: #13243a;
+  --muted: #5c6b78;
+  --border: #d5dee6;
+  --primary: #143957;
+  --blue: #205dad;
+  --raised: #e7eef3;
+  --background: #e6eef3;
+  --radius: 10px;
+  color: var(--text);
+  font-family: Geist, system-ui, sans-serif;
+  font-size: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body.inquiries-page {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 420px at 0% -10%, rgba(226, 179, 64, 0.28), transparent 55%),
+    radial-gradient(800px 480px at 100% 0%, rgba(20, 57, 87, 0.18), transparent 50%),
+    #e6eef3;
+}
+
+body.inquiries-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+body.inquiries-page button {
+  margin: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+body.inquiries-page button:hover {
+  background-color: #e7eef4;
+  color: #143957;
+}
+
+body.inquiries-page button.inquiry-sidebar-toggle {
+  padding: 0;
+}
+
+body.inquiries-page button.inquiry-sidebar-toggle:hover {
+  background-color: #e7eef4;
+  color: #143957;
+}
+
+body.inquiries-page .inquiry-folders button.inquiry-sidebar-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+body.inquiries-page [data-group]:not([data-resizing]) > [data-panel] {
+  transition: flex-grow 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+body.inquiries-page .inquiry-folders-inner {
+  min-width: 196px;
+  transition: opacity 180ms ease, transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+body.inquiries-page .inquiry-folders.is-collapsed .inquiry-folders-inner {
+  opacity: 0;
+  transform: translateX(-16px);
+}
+
+body.inquiries-page .inquiry-folders-split {
+  transition: opacity 220ms ease, background-color 140ms ease;
+}
+
+body.inquiries-page .inquiry-folders-split.is-collapsed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.inquiries-page .inquiry-sidebar-reveal {
+  width: 0;
+  min-width: 0;
+  margin-right: -12px;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition:
+    width 320ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    margin-right 320ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 180ms ease,
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+body.inquiries-page .inquiry-sidebar-reveal.is-visible {
+  width: 32px;
+  min-width: 32px;
+  margin-right: 0;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.inquiries-page [data-group]:not([data-resizing]) > [data-panel],
+  body.inquiries-page .inquiry-folders-inner,
+  body.inquiries-page .inquiry-folders-split,
+  body.inquiries-page .inquiry-sidebar-reveal {
+    transition: none;
+  }
+}
+
+body.inquiries-page [data-tone="ink"] button:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+body.inquiries-page [data-tone="ink"] button[data-current="true"],
+body.inquiries-page [data-tone="ink"] button[data-current="true"]:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+body.inquiries-page button.inquiry-row:hover {
+  background-color: #fffaf2;
+  border-color: #eadfce;
+  color: inherit;
+}
+
+body.inquiries-page button.inquiry-row.is-selected,
+body.inquiries-page button.inquiry-row.is-selected:hover {
+  background-color: #fff;
+  border-color: #ead7a8;
+  color: inherit;
+}
+
+body.inquiries-page .inquiry-tab:hover {
+  background-color: transparent;
+  color: #143957;
+}
+
+body.inquiries-page .inquiry-tab[data-active],
+body.inquiries-page .inquiry-tab[data-active]:hover {
+  background-color: #fff;
+  color: #143957;
+}
+
+#inquiries-root,
+#inquiries-root > * {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+body.inquiries-page .inquiry-star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #8b97a3;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+body.inquiries-page .inquiry-star svg {
+  transition: fill 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+body.inquiries-page .inquiry-star:hover,
+body.inquiries-page .inquiry-star.is-on {
+  background: #fff4d4;
+  color: #c89214;
+}
+
+body.inquiries-page .inquiry-star:hover svg,
+body.inquiries-page .inquiry-star.is-on svg {
+  fill: #e2b340;
+  color: #e2b340;
+}
+
+body.inquiries-page .inquiry-star:hover svg {
+  transform: scale(1.08);
+}
+
+body.inquiries-page .inquiry-star:active {
+  transform: translateY(1px);
+}

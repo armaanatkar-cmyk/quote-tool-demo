@@ -1,0 +1,13 @@
+@font-face { font-family: "Geist"; src: url("/fonts/geist.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("/fonts/instrument-serif.ttf") format("truetype"); font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #fbfaf7; color: #13243a; font: 15px/1.5 Geist, system-ui, sans-serif; }
+main { width: min(360px, calc(100vw - 48px)); display: grid; gap: 20px; }
+h1 { margin: 0; font: 400 34px/1.1 "Instrument Serif", Georgia, serif; color: #041939; }
+form { display: grid; gap: 10px; }
+label { font-weight: 500; }
+input { padding: 11px 12px; border: 1px solid #d5d8d9; border-radius: 6px; font: inherit; background: #fff; color: inherit; }
+input:focus-visible, button:focus-visible { outline: 2px solid #205dad; outline-offset: 2px; }
+button { margin-top: 6px; padding: 11px 14px; border: 0; border-radius: 6px; background: #143957; color: #fff; font: inherit; font-weight: 500; cursor: pointer; }
+button:disabled { opacity: .6; cursor: progress; }
+#error { margin: 0; color: #a73e41; }

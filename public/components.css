@@ -1,0 +1,165 @@
+/* DemoShop component treatment, adapted from the supplied Fernly reference.
+   Navy actions, softly raised surfaces, grouped controls and quiet separators. */
+:root {
+  --nm-accent: #143957;
+  --nm-ink: #041939;
+  --nm-canvas: #f8f9f8;
+  --nm-line: #e2e6e8;
+  --nm-soft: #f2f5f7;
+  --nm-shadow: 0 1px 3px #04193905, 0 8px 28px -14px #04193920;
+  --nm-pop: 0 0 0 1px #04193908, 0 24px 64px -20px #04193940;
+  --nm-control: 11px;
+  -webkit-font-smoothing: antialiased;
+}
+body { color: var(--nm-ink); }
+main > header { border-bottom-color: var(--nm-line); }
+#sidebar { background: #f0f1ee; border-right: 1px solid #e1e4e2; }
+#chat-list button, .nav-button { border-radius: var(--nm-control); }
+#chat-list button.active { background: #fff; box-shadow: 0 1px 4px #0419390a; }
+.icon-button { border-radius: 10px; }
+.icon-button:hover { background: #1439570a; }
+input[type=checkbox] { accent-color: var(--nm-accent); }
+/* Quote: a rounded document, with grouped totals and inset line-item sections. */
+.quote.qv {
+  --ink: #041939;
+  --muted: #626c75;
+  --line: var(--nm-line);
+  --soft: var(--nm-soft);
+  border: 1px solid var(--nm-line);
+  border-radius: 24px;
+  box-shadow: var(--nm-shadow);
+  background: #fff;
+}
+.qv em.est { border-radius: 5px; background: #edf1f4; color: #566573; }
+/* Native dialogs keep their focus trap, Escape handling and form behavior. */
+dialog {
+  background: #fff;
+  color: var(--nm-ink);
+  border: 1px solid #dce2e6;
+  border-radius: 24px;
+  box-shadow: var(--nm-pop);
+  padding: 28px;
+  scrollbar-width: thin;
+}
+dialog::backdrop { background: #04193945; }
+dialog h2{
+  font-family: Geist, system-ui, sans-serif;
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+dialog .dialog-title { padding-bottom: 18px; border-bottom: 1px solid var(--nm-line); margin-bottom: 18px; }
+dialog .dialog-title .icon-button { background: #f0f3f5; border-radius: 50%; }
+dialog label { font-weight: 500; }
+dialog :is(p, small) { color: #626c75; }
+#quick-details { border: 1px solid var(--nm-line); border-radius: 20px; background: #fff; box-shadow: var(--nm-pop); }
+#quick-details h3 { letter-spacing: -.02em; font-weight: 600; }
+#composer { border: 1px solid #d9e0e5; border-radius: 22px; background: #fff; box-shadow: 0 2px 6px #04193906, 0 12px 36px -12px #04193924; }
+#composer:focus-within { border-color: #8da5b9; box-shadow: 0 0 0 3px #205dad0c, 0 12px 36px -12px #04193924; }
+.attachment { border-radius: 8px; }
+#toast { border-radius: 999px; background: var(--nm-ink); box-shadow: var(--nm-pop); }
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] { animation: nm-dialog-in 220ms cubic-bezier(.16,1,.3,1); }
+  @keyframes nm-dialog-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 720px) {
+  .quote.qv { border-radius: 20px; }
+  dialog { border-radius: 20px; padding: 22px; max-height: calc(100dvh - 32px); }
+  #quick-details { border-radius: 16px; }
+}
+/* Keep floating chat controls below the mobile conversation drawer. */
+main { isolation: isolate; }
+
+/* Expanding many inline fields should not relayout the entire quote each frame. */
+.qv details { interpolate-size: numeric-only; }
+.qv details::details-content { height: auto; transition: none; }
+.qv details:not([open])::details-content { height: 0; }
+/* Give the welcome heading a wider serif and more space between its lines. */
+.welcome h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 40px;
+  line-height: 1.35;
+  letter-spacing: 0;
+  word-spacing: .025em;
+  max-width: 100%;
+  margin-bottom: 24px;
+}
+@media (max-width:640px) {
+  .welcome h1 { font-size: 32px; line-height: 1.35; }
+}
+
+.welcome-title { display: block; }
+.welcome-title > h1 { text-wrap: balance; }[data-accuracy-saved]{font-size:12px}.task-actuals .setup-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(max-width:640px){.task-actuals .setup-fields{grid-template-columns:1fr}}.simple-question{padding:20px 28px;background:#f8f9f8;border-top:1px solid #e3ded6;border-bottom:1px solid #e3ded6}.simple-question h3{font-size:17px;font-weight:600;margin:0 0 10px}.simple-question p{font-size:13px;color:#626c75;margin:0 0 12px;line-height:1.5}#quick-details .simple-question{border:0;padding:0;background:transparent}#quick-details .simple-question h3{font-size:16px}@media(max-width:640px){.simple-question{padding:18px 20px}}
+.qv .quote-checkbox,#settings-form .quote-checkbox{display:flex;flex-direction:row;align-items:center;gap:10px;line-height:1.5;margin:14px 0}
+.qv .quote-checkbox input[type=checkbox],#settings-form .quote-checkbox input[type=checkbox]{width:16px;height:16px;min-height:0;flex:0 0 16px;padding:0;margin:0;align-self:center}
+[data-tax-fields] [hidden]{display:none!important}
+.qv summary:focus-visible{outline:2px solid #205dad;outline-offset:3px;border-radius:4px}
+#settings-form .business-tax{margin:24px 0;padding-top:20px;border-top:1px solid #e3ded6}
+#settings-form .business-tax h3{margin:0;font-size:16px}
+
+.qv [data-discard-inline][hidden]{display:none}
+.qv [data-inline-status]:empty{display:none}
+
+.quote-history{margin:10px 0;border-top:1px solid #e3ded6;padding-top:10px}
+.quote-history>summary{font-size:13px;color:#626c75;cursor:pointer;padding:10px 0}
+.quote-history[open]>.quote{margin-top:14px}
+
+/* The quote card: a short table, with questions as buttons underneath. */
+.qcard { max-width: 560px; margin-top: 20px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.qcard-head { height: auto; min-height: 0; background: transparent; border-bottom: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 20px 22px 12px; }
+.qcard-head h2 { margin: 0 0 4px; font-size: 19px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; }
+.qcard-head small, .qtable small { color: var(--muted); }
+.qtable { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.qtable th, .qtable td, .qtable th:first-child, .qtable td:first-child, .qtable td:last-child { width: auto; padding: 9px 22px; text-align: left; font-weight: 400; color: var(--text); white-space: normal; vertical-align: top; background: transparent; border: 0; border-top: 1px solid var(--border); }
+.qtable td, .qtable td:first-child, .qtable td:last-child, .qtable th.num { text-align: right; white-space: nowrap; }
+.qtable th small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.35; white-space: normal; }
+.qtable thead th, .qtable thead th:first-child { border-top: 0; padding-top: 4px; padding-bottom: 6px; color: var(--muted); font-size: 12px; }
+.qtable td small { max-width: none; }
+.qtable .qtotal th, .qtable .qtotal td { font-weight: 600; font-size: 15px; background: var(--raised); }
+.qtable .qtax th, .qtable .qtax td { color: var(--muted); }
+.qtable .qtotal th, .qtable .qtotal td { color: var(--text); }
+.qstatus { margin: 0; padding: 10px 22px 0; font-size: 13px; color: var(--warning); }
+.ask-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 8px 0 4px; }
+.ask-chips .qchip { background: #fff; box-shadow: 0 1px 2px #04193914, 0 6px 16px -10px #04193930; }
+@media (max-width: 640px) {
+  .ask-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .ask-chips .qchip { flex: 0 0 auto; }
+}
+.composer-area > .ask-chips { pointer-events: auto; }
+.qchip { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 7px 13px; font: inherit; font-size: 13px; cursor: pointer; transition: background var(--motion-fast, 160ms), border-color var(--motion-fast, 160ms); }
+.qchip:hover:not(:disabled) { background: var(--raised); border-color: #cfcac1; }
+.qchip:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.qchip:disabled { opacity: 0.5; cursor: default; }
+.qfoot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 16px 22px 20px; }
+.qbtn { display: inline-flex; align-items: center; justify-content: center; background: #fff; color: var(--ink); border: 1px solid var(--border); border-radius: 7px; padding: 8px 13px; font: inherit; font-size: 13px; font-weight: 500; text-decoration: none; cursor: pointer; }
+.qbtn:hover:not(:disabled) { background: var(--ink); color: #fff; border-color: var(--ink); }
+.qbtn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.qbtn:disabled { opacity: 0.5; cursor: default; }
+.qcard .job-record { margin: 0 22px 16px; }
+.listing { margin-top: 12px; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; max-width: 560px; }
+.listing h3 { margin: 0; padding: 14px 22px 8px; font-size: 15px; font-weight: 500; }
+.listing ul { margin: 0; padding: 0 22px 8px 40px; font-size: 14px; }
+.listing li { padding: 4px 0; }
+.check-group { padding: 0 22px 8px; }
+.check-group h4 { margin: 14px 0 6px; font-size: 13px; font-weight: 600; }
+.check-group ul { margin: 0; padding: 0 0 8px 18px; }
+.check-group li { padding: 7px 0; line-height: 1.5; }
+.check-group li strong { font-weight: 600; }
+.check-group li strong::after { content: ". "; }
+.check-group li span { font-weight: 400; }
+.listing li small { display: block; color: var(--muted); }
+.listing .qstatus { padding: 0 22px 14px; color: var(--muted); }
+.quote-history > summary { cursor: pointer; font-size: 13px; color: var(--muted); padding: 6px 0; }
+@media (max-width: 520px) { .qtable th, .qtable td, .qcard-head, .qfoot, .qstatus { padding-left: 16px; padding-right: 16px; } .qtable td { white-space: normal; } }
+
+/* Materials table in chat: material and where its price comes from on the left, numbers on the right. */
+.listing:has(.listing-scroll) { max-width: 100%; }
+.listing-scroll { overflow-x: auto; }
+.listing .listing-scroll .qtable { min-width: 440px; font-size: 13px; }
+.listing .qtable thead th { white-space: nowrap; padding: 4px 10px 6px; }
+.listing .qtable thead th:first-child, .listing .qtable tbody th[scope="row"] { padding-left: 18px; text-align: left; }
+.listing .qtable tbody th[scope="row"] { font-weight: 500; white-space: normal; min-width: 170px; width: 42%; padding-right: 8px; }
+.listing .qtable td { padding: 9px 10px; vertical-align: top; white-space: normal; }
+.listing .qtable td:last-child, .listing .qtable thead th:last-child { padding-right: 18px; }
+.listing .qtable tbody tr + tr th, .listing .qtable tbody tr + tr td { border-top: 1px solid var(--border); }
+.listing .qtable tbody th small { display: block; font-weight: 400; margin-top: 3px; line-height: 1.4; font-size: 12px; }

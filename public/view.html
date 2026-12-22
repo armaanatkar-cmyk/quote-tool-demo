@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Design preview</title>
+  <link rel="stylesheet" href="/workshop.css">
+  <link rel="stylesheet" href="/view.css">
+  <script type="module" src="/view.js"></script>
+</head>
+<body class="workshop client-view">
+  <header class="client-header">
+    <div class="client-heading"><h1 id="title">Design preview</h1><span class="client-readonly">View only</span></div>
+    <dl class="client-measurements" aria-label="Design dimensions" hidden>
+      <div><dt>Width</dt><dd data-dimension="width">—</dd></div>
+      <div><dt>Height</dt><dd data-dimension="height">—</dd></div>
+      <div><dt>Depth</dt><dd data-dimension="depth">—</dd></div>
+    </dl>
+  </header>
+  <main class="ws-stage" aria-label="Interactive design preview">
+    <div class="ws-3d"></div>
+    <div class="ws-canvas" hidden></div>
+  </main>
+  <div class="ws-3d-tools client-controls" role="toolbar" aria-label="3D view" hidden>
+    <div class="client-views" role="group" aria-label="Camera angles">
+      <button type="button" data-camera="front" aria-pressed="false">Front</button>
+      <button type="button" data-camera="side" aria-pressed="false">Side</button>
+      <button type="button" data-camera="top" aria-pressed="false">Top</button>
+      <button type="button" data-camera="reset" aria-pressed="true">Reset</button>
+    </div>
+    <div class="client-actions" role="group" aria-label="Look inside">
+      <button type="button" data-open aria-pressed="false">Open all</button>
+      <button type="button" data-xray aria-pressed="false">See-through</button>
+    </div>
+  </div>
+  <footer class="client-footer"><p id="status" role="status">Loading design…</p><p>Design preview · not a construction drawing</p></footer>
+</body>
+</html>

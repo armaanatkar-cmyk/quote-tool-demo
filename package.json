@@ -1,0 +1,61 @@
+{
+  "name": "demoshop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/build-ui.mjs && node --watch --env-file-if-exists=.env.local src/server.mjs",
+    "start": "node scripts/build-ui.mjs && node --env-file-if-exists=.env.local src/server.mjs",
+    "build": "node scripts/build-ui.mjs",
+    "postinstall": "node scripts/setup-stealth.mjs && node scripts/setup-background.mjs",
+    "setup:stealth": "node scripts/setup-stealth.mjs --force",
+    "test": "STEALTH_FETCH=0 node --test tests/*.test.mjs",
+    "test:browser": "pnpm build && STEALTH_FETCH=0 playwright test",
+    "typecheck": "tsc --noEmit",
+    "cf:dev": "pnpm build && wrangler dev",
+    "cf:deploy": "pnpm build && wrangler d1 migrations apply demoshop --remote && wrangler deploy",
+    "cf:migration": "node scripts/gen-d1-migration.mjs",
+    "gateway:check": "node --env-file=.env.local scripts/check-gateway.mjs",
+    "db:import": "node --env-file-if-exists=.env.local scripts/import-data.mjs",
+    "catalog:seed": "node --env-file-if-exists=.env.local scripts/catalog.mjs seed",
+    "catalog:status": "node --env-file-if-exists=.env.local scripts/catalog.mjs status",
+    "catalog:search": "node --env-file-if-exists=.env.local scripts/catalog.mjs search",
+    "catalog:refresh": "node --env-file-if-exists=.env.local scripts/catalog.mjs refresh",
+    "mac:app": "node scripts/install-mac-app.mjs",
+    "app:update": "node scripts/update.mjs",
+    "background:install": "node scripts/setup-background.mjs --strict",
+    "background:remove": "node scripts/setup-background.mjs --remove --strict"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@libsql/client": "^0.18.0",
+    "@vercel/functions": "^3.13.0",
+    "ai": "^7.0.185",
+    "class-variance-authority": "^0.7.1",
+    "date-fns": "^4.4.0",
+    "lucide-react": "^1.94.0",
+    "node-html-parser": "^9.0.17",
+    "react-resizable-panels": "^4.27.5",
+    "sharp": "^0.35.6",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "clsx": "^2.1.1",
+    "esbuild": "^0.28.2",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5",
+    "thinking-orbs": "^0.3.2",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.176.0"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

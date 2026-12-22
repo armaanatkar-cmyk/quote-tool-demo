@@ -1,0 +1,57 @@
+{
+  "source": "Sample dimensions for visual testing \u2014 not site measurements",
+  "title": "Sample under-stair storage \u2014 confirm all sizes",
+  "arrangement": "side_by_side",
+  "overall": {
+    "width": 84,
+    "height": 75,
+    "depth": 22.8,
+    "unit": "in"
+  },
+  "parts": [
+    {
+      "label": "Left two-drawer section",
+      "width": 30,
+      "height": 45,
+      "depth": 20.2,
+      "unit": "in",
+      "quantity": 1,
+      "fronts": {
+        "kind": "drawers",
+        "count": 2
+      },
+      "slope": "down_left",
+      "lowHeight": 30
+    },
+    {
+      "label": "Middle three-drawer section",
+      "width": 30,
+      "height": 60,
+      "depth": 20.2,
+      "unit": "in",
+      "quantity": 1,
+      "fronts": {
+        "kind": "drawers",
+        "count": 3
+      },
+      "slope": "down_left",
+      "lowHeight": 45
+    },
+    {
+      "label": "Tall cabinet",
+      "width": 24,
+      "height": 75,
+      "depth": 22.8,
+      "unit": "in",
+      "quantity": 1,
+      "fronts": {
+        "kind": "doors",
+        "count": 1
+      }
+    }
+  ],
+  "issues": [
+    "Example measurements only; replace them with site measurements before pricing.",
+    "Drawer face heights and interior drawer sizes are not supplied; drawn spacing is illustrative."
+  ]
+}

@@ -1,0 +1,15 @@
+.git
+.context
+.data
+.env
+.env.*
+!.env.example
+.venv
+node_modules
+.vercel
+test-results
+playwright-report
+__pycache__
+public/agent-ui.js
+public/orb.css
+public/scene3d.js

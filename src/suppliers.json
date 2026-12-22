@@ -1,0 +1,51 @@
+[
+  {
+    "name": "The Wood Vault / KJP Select Hardwoods",
+    "url": "https://woodvault.com",
+    "catalog": "shopify",
+    "scope": "Canada online"
+  },
+  {
+    "name": "Windsor Plywood online catalog",
+    "url": "https://www.windsorplywood.ca",
+    "catalog": "shopify",
+    "scope": "Online only; local franchise price unconfirmed"
+  },
+  {
+    "name": "Black Forest Wood Co.",
+    "url": "https://blackforestwood.com",
+    "catalog": "shopify",
+    "scope": "Canada online"
+  },
+  {
+    "name": "Rusty Design Canada",
+    "url": "https://rustydesign.ca",
+    "catalog": "shopify",
+    "scope": "Canada online"
+  },
+  {
+    "name": "Home Depot Canada",
+    "url": "https://www.homedepot.ca",
+    "search": "/search?q={query}",
+    "scope": "Online; Vancouver store price must be checked"
+  },
+  {
+    "name": "RONA Canada",
+    "url": "https://www.rona.ca",
+    "search": "/en/search?query={query}",
+    "scope": "Online; local store price must be checked"
+  },
+  {
+    "name": "Canadian Woodworker",
+    "url": "https://www.canadianwoodworker.com",
+    "search": "/?s={query}&post_type=product",
+    "scope": "Canada online",
+    "catalog": "woocommerce"
+  },
+  {
+    "name": "KMS Tools",
+    "url": "https://www.kmstools.com",
+    "search": "/catalogsearch/result/?q={query}",
+    "scope": "Canada online"
+  }
+]

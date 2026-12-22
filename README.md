@@ -4,6 +4,8 @@ A chat app that drafts carpentry estimates. AI writes a structured draft, a web 
 
 The business name, supplier list, prices and images here are placeholders.
 
+**Live demo:** https://quote-tool-demo.vercel.app (password-protected; ask for access)
+
 ## Run it
 
 Needs Node.js 24 and pnpm.

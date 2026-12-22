@@ -6,11 +6,17 @@ The business name, supplier list, prices and images here are placeholders.
 
 ## Run it
 
+Needs Node.js 24 and pnpm.
+
 ```bash
 pnpm install
-cp .env.example .env.local   # add your own AI Gateway key
+cp .env.example .env.local   # set AI_GATEWAY_API_KEY
 pnpm start
 ```
+
+Then open http://localhost:3000. Leave `APP_PASSWORD` blank to skip sign-in.
+
+`pnpm install` also sets up an optional web reader if Python 3.10+ is installed (a few hundred MB). To skip it, run `STEALTH_FETCH=0 pnpm install`.
 
 ## Tests
 

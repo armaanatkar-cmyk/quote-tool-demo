@@ -6,7 +6,7 @@
     "dev": "node scripts/build-ui.mjs && node --watch --env-file-if-exists=.env.local src/server.mjs",
     "start": "node scripts/build-ui.mjs && node --env-file-if-exists=.env.local src/server.mjs",
     "build": "node scripts/build-ui.mjs",
-    "postinstall": "node scripts/setup-stealth.mjs && node scripts/setup-background.mjs",
+    "postinstall": "node scripts/setup-stealth.mjs",
     "setup:stealth": "node scripts/setup-stealth.mjs --force",
     "test": "STEALTH_FETCH=0 node --test tests/*.test.mjs",
     "test:browser": "pnpm build && STEALTH_FETCH=0 playwright test",
